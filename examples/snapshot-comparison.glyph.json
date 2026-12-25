@@ -1,0 +1,41 @@
+{
+  "format": "glyph/draft-0",
+  "id": "snapshot-comparison",
+  "revision": 1,
+  "intent": "Establish that two counts refer to the same snapshot before investigating a discrepancy.",
+  "inputs": {
+    "left": "snapshot_count",
+    "right": "snapshot_count"
+  },
+  "entry": "compare_keys",
+  "nodes": {
+    "compare_keys": {
+      "op": "compare_snapshot_keys",
+      "args": ["left", "right"],
+      "on": {
+        "unknown": "request_key",
+        "different": "resample",
+        "equal": "compare_counts"
+      }
+    },
+    "compare_counts": {
+      "op": "compare_integers",
+      "args": ["left.count", "right.count"],
+      "on": {
+        "different": "investigate",
+        "equal": "agree"
+      }
+    }
+  },
+  "outcomes": {
+    "request_key": "Request the missing run or revision.",
+    "resample": "Acquire observations from the same snapshot.",
+    "investigate": "Investigate the discrepancy within the matched snapshot.",
+    "agree": "Report agreement for this snapshot."
+  },
+  "provenance": {
+    "origin": "illustrative synthetic example",
+    "status": "unvalidated",
+    "evidence": []
+  }
+}
